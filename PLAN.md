@@ -26,8 +26,7 @@ Rewritten 2026-06-11 after a full review of the config. Previous plan items that
 - [ ] **`extra_plugins_settings.lua:16`: `require('vim._core.ui2')`** — `vim._core` is a private, undocumented namespace; it can break or disappear on any Neovim update with no deprecation notice. Track the official `vim.ui` / `:help ui2` API and pin expectations, or wrap in `pcall` with a fallback so startup never breaks.
 - [ ] **`deno_and_typescript.lua` is dead AND obsolete** — it is not required from `init.lua` and uses the removed lspconfig framework API (`require('lspconfig')`, `tsserver` name). The same deno-vs-tsserver root logic already exists (commented) in `lsp/ts_ls.lua`'s `root_dir`. Implement it there and delete this file.
 - [ ] **`macros.lua` overwrites registers on every startup** — registers `q`, `d`, `a`, `c` get clobbered (`q` is literally an example macro `ihello here!`, and `d` is documented as "useless"). Keep only the macros actually used; consider `<leader>`-mappings instead of register pollution.
-- [ ] **`codeium.lua`: plain-letter insert mappings** — `fg`/`ff`/`fd`/`fx`/`fc` in insert mode make Neovim pause after every `f` you type (waiting for `timeoutlen`) in words like "offer", "different". Consider `<C-...>` chords instead. Also `event = 'BufEnter'` could be `InsertEnter` (codeium is only useful in insert mode).
-- [ ] **Quit hangs when Neovim was started without a file** (found 2026-06-11 while testing §1): `nvim --headless +qa!` blocks for ever when launched with no file argument, but exits in <0.3s with one. Pre-existing, not caused by the §1 fixes. Prime suspect: the snacks dashboard (it only opens on argument-less startup); codeium's background process is the alternative. Worth bisecting with `enabled = false` on each.
+- [ ] **Quit hangs when Neovim was started without a file** (found 2026-06-11 while testing §1): `nvim --headless +qa!` blocks for ever when launched with no file argument, but exits in <0.3s with one. Pre-existing, not caused by the §1 fixes. Prime suspect: the snacks dashboard (it only opens on argument-less startup); the other suspect, codeium's background process, was removed 2026-08-03 — retest, and bisect the dashboard with `enabled = false` if it still hangs.
 
 ## 3. Dead Code & Cleanup
 
@@ -62,7 +61,7 @@ Rewritten 2026-06-11 after a full review of the config. Previous plan items that
 - [ ] **Pick a picker direction**: telescope is fully set up; snacks has a complete commented picker config ready to swap in. Decide once — running both configs as "active + aspirational comment" is the main source of file bloat.
 - [ ] **blink.cmp**: switch `fuzzy.implementation` to `'prefer_rust_with_warning'` for faster matching; consider enabling the commented `friendly-snippets` dependency.
 - [ ] **Incremental selection**: the old treesitter module is gone on the main branch, but flash.nvim's `S` (treesitter jump) already covers most of it — try it before adding anything new.
-- [ ] **Check upstream moves**: `epwalsh/obsidian.nvim` is unmaintained — the community fork is `obsidian-nvim/obsidian.nvim`; codeium was rebranded (codeium.vim → windsurf.vim). Verify and migrate the plugin specs.
+- [ ] **Check upstream moves**: `epwalsh/obsidian.nvim` is unmaintained — the community fork is `obsidian-nvim/obsidian.nvim`. Verify and migrate the plugin spec.
 - [ ] **`lazy-lock.json` is gitignored** — that means plugin versions aren't pinned in the repo, so a fresh clone gets the latest of everything. Recommended: track the lock file; decide deliberately.
 - [ ] **Docs**: `doc/keymaps.md` + `generate_docs.sh` exist — wire the script into the workflow (or a git hook) so keymap docs don't drift; split personal notes out of the kickstart `README.md`.
 - [ ] **Quickfix**: `nvim-bqf` for a better quickfix window (you already navigate qf with `<M-j>/<M-k>`).
@@ -73,7 +72,7 @@ Rewritten 2026-06-11 after a full review of the config. Previous plan items that
 ## Priority Order
 
 1. ~~**High**: §1 bugs~~ ✅ done 2026-06-11
-2. **High**: §2 fragile code — private API use and the codeium typing latency affect daily editing; also the new argument-less-quit hang
+2. **High**: §2 fragile code — private API use affects daily editing; also the new argument-less-quit hang
 3. **Medium**: §3 dead-code sweep — one mechanical cleanup pass
 4. **Medium**: §4 consistency (LSP files, which-key groups, naming)
 5. **Low**: §5 options polish

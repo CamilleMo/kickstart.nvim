@@ -245,20 +245,6 @@ The plugin is loaded but has no actual configuration (opts function is commented
 
 Status: to do
 
-### 4.3 Codeium + Avante + Copilot Overlap
-**Files:** `codeium.lua`, `avante.lua`
-
-You have:
-- **Codeium**: AI completions
-- **Avante**: AI chat (depends on Copilot)
-- **Copilot**: AI completions (as avante dependency)
-
-This creates potential conflicts. Consider:
-1. Use only Codeium for inline completions OR
-2. Use Copilot if you prefer it (Avante works better with it)
-
-Status: do not do
-
 ### 4.4 Lualine Theme Mismatch
 **File:** `lua/custom/plugins/lualine.lua:6`
 
@@ -396,18 +382,6 @@ vim.keymap.set('i', 'jj', '<Esc>', { noremap = true, silent = true })
 
 Or use a timeout-based solution with `better-escape.nvim`.
 Status: do not do
-
-### 5.5 Codeium Keymaps Use `f*` Which May Conflict
-
-**File:** `lua/custom/plugins/codeium.lua`
-
-Using `fg`, `ff`, `fd`, `fx`, `fc` in insert mode may interfere with typing. Consider using `<C-*>` combinations:
-```lua
-vim.keymap.set('i', '<C-y>', function() return vim.fn['codeium#Accept']() end, { expr = true })
-vim.keymap.set('i', '<C-]>', function() return vim.fn['codeium#CycleCompletions'](1) end, { expr = true })
-vim.keymap.set('i', '<C-[>', function() return vim.fn['codeium#CycleCompletions'](-1) end, { expr = true })
-```
-Status: to think, do not do for now
 
 ---
 

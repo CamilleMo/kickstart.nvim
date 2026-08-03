@@ -250,19 +250,6 @@ Examples:
 
 ---
 
-## Codeium (AI Completion) Keymaps
-*Available in Insert mode*
-
-| Mode | Keymap | Action | Description |
-|------|--------|--------|-------------|
-| `i` | `fg` | Accept completion | Accept Codeium suggestion |
-| `i` | `ff` | Next completion | Cycle to next Codeium completion |
-| `i` | `fd` | Previous completion | Cycle to previous Codeium completion |
-| `i` | `fx` | Clear completion | Clear Codeium suggestion |
-| `i` | `fc` | Complete | Trigger Codeium completion |
-
----
-
 ## Conform (Formatting) Keymaps
 
 | Mode | Keymap | Action | Description |

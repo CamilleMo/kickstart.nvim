@@ -68,15 +68,6 @@ Full keymap reference: `doc/keymaps.md` (or `<leader>sk` to search keymaps live)
 | `<leader>hs` / `hr` | Stage / reset hunk (also in visual) |
 | `<leader>hm` | `:Diff` against the default branch |
 
-## Codeium (insert mode)
-
-| Key | Description |
-| ---- | --------------------------- |
-| `fg` | Accept suggestion |
-| `ff` / `fd` | Next / previous suggestion |
-| `fx` | Clear suggestion |
-| `fc` | Trigger suggestion |
-
 ## Misc
 
 | Key | Description |
