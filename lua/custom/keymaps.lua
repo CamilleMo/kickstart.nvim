@@ -194,4 +194,3 @@ vim.api.nvim_create_user_command('DiffMain', function()
 end, {})
 
 vim.keymap.set('n', '<leader>hm', ':Diff<CR>', { noremap = true, silent = true, desc = 'Diff with [M]ain (default) branch' })
-

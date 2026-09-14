@@ -69,8 +69,13 @@ function M.setup()
   vim.o.list = true
   vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
-  -- display a tab as the same width as four spaces
-  vim.o.tabstop = 4
+  -- Indentation: 4 spaces everywhere by default (mostly Python).
+  -- guess-indent overrides per file when the file already has a style, and .editorconfig files
+  -- (e.g. this repo's 2-space Lua) override on top. Go files are re-tabbed by gofmt on save.
+  vim.o.tabstop = 4 -- a real tab character is displayed 4 columns wide
+  vim.o.shiftwidth = 4 -- one indent level (>>, <<, auto-indent) is 4 columns
+  vim.o.softtabstop = 4 -- <Tab> / <BS> in insert mode move by 4 columns
+  vim.o.expandtab = true -- <Tab> inserts spaces, never a tab character
 
   -- Preview substitutions live, as you type!
   vim.o.inccommand = 'split'

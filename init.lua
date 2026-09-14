@@ -263,4 +263,10 @@ require('nvim-treesitter').install {
   'python',
   'go',
   'rust',
+  'typescript',
+  'tsx',
+  'javascript',
+  'json',
+  'yaml',
+  'toml',
 }

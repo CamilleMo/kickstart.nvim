@@ -14,7 +14,6 @@ function M.open()
 
   local buf = vim.api.nvim_create_buf(false, true) -- unlisted scratch buffer
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.fn.readfile(M.path))
-  vim.bo[buf].filetype = 'markdown'
   vim.bo[buf].modifiable = false
   vim.bo[buf].bufhidden = 'wipe'
 
@@ -34,14 +33,10 @@ function M.open()
   })
   vim.wo[win].wrap = true
 
-  -- rich rendered view via render-markdown.nvim, enabled only for this buffer
-  -- (the plugin is configured dormant to not interfere with obsidian notes)
-  local ok, render_markdown = pcall(require, 'render-markdown')
-  if ok then
-    render_markdown.buf_enable()
-  else
-    vim.wo[win].conceallevel = 2 -- fallback: at least hide the markup
-  end
+  -- set the filetype only now that the buffer is displayed in the float: the markdown
+  -- ftplugin (conceallevel) and render-markdown.nvim then apply to this window, not the
+  -- one behind it
+  vim.bo[buf].filetype = 'markdown'
 
   for _, key in ipairs { 'q', '<Esc>' } do
     vim.keymap.set('n', key, '<cmd>close<CR>', { buffer = buf, desc = 'Close cheatsheet' })

@@ -1,4 +1,3 @@
-vim.opt.conceallevel = 2
 local obsidian_vault = os.getenv 'OBSIDIAN_HOME'
 if not obsidian_vault then
   vim.notify("Environment variable 'OBSIDIAN_HOME' is not set, obsidian.nvim is disabled.", vim.log.levels.WARN)
@@ -31,6 +30,11 @@ return {
         path = obsidian_vault,
       },
     },
+
+    -- render-markdown.nvim renders markdown (see render-markdown.lua); obsidian's own UI
+    -- would render the same markup a second time. conceallevel for markdown lives in
+    -- after/ftplugin/markdown.lua
+    ui = { enable = false },
 
     -- see below for full list of options 👇
   },

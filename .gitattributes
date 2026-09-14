@@ -1,0 +1,6 @@
+# Same config is used on WSL (Windows) and Arch Linux: always check out text files with LF,
+# whatever core.autocrlf says on the machine doing the checkout.
+* text=auto eol=lf
+
+# binary build outputs (gitignored anyway, listed for safety)
+*.docx binary

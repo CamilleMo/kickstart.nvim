@@ -11,7 +11,7 @@ Full keymap reference: `doc/keymaps.md` (or `<leader>sk` to search keymaps live)
 | `:Diff` | No argument: auto-detects the default branch (origin/HEAD) |
 | `:DiffMain` | Alias of `:Diff` with the default branch |
 | `:Cheatsheet` | This window (content lives in `doc/cheatsheet.md`) |
-| `:RenderMarkdown buf_enable` | Rendered view for any markdown buffer |
+| `:RenderMarkdown toggle` | Markdown rendering is on by default; toggle it off/on for a buffer |
 | `:checkhealth vim.lsp` | The new `:LspInfo` — attached clients, root dirs, logs |
 
 ## Function Keys

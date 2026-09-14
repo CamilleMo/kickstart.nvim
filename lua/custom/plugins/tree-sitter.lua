@@ -1,58 +1,36 @@
+-- nvim-treesitter (main branch, Neovim 0.12)
+-- NOTES: Install tree-sitter-cli with cargo: cargo install --locked tree-sitter-cli
+-- Parsers are installed from init.lua via require('nvim-treesitter').install { ... }
+--
+-- On the main branch the plugin only manages parsers: it does NOT enable highlighting,
+-- indentation or folds for you (the old `highlight = { enable = true }` module is gone).
+-- Without the autocmd below only the file passed on the command line (started by
+-- snacks.quickfile) and lua/markdown/help/query (started by their runtime ftplugins)
+-- get treesitter highlighting; everything opened later falls back to regex syntax.
 return {
   'nvim-treesitter/nvim-treesitter',
   lazy = false,
   build = ':TSUpdate',
+  config = function()
+    vim.api.nvim_create_autocmd('FileType', {
+      group = vim.api.nvim_create_augroup('custom-treesitter', { clear = true }),
+      desc = 'Enable treesitter highlighting and indentation when a parser is available',
+      callback = function(ev)
+        -- vim.treesitter.start errors when no parser exists for the filetype: skip silently
+        if not pcall(vim.treesitter.start, ev.buf) then
+          return
+        end
+        -- treesitter-based indentation (falls back to the legacy indentexpr for filetypes without indent queries)
+        vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        -- treesitter folds, opt-in: uncomment to try (all folds start open thanks to foldlevel)
+        -- vim.wo[0][0].foldmethod = 'expr'
+        -- vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        -- vim.wo[0][0].foldlevel = 99
+      end,
+    })
+  end,
 }
--- NOTES: Install tree-sitter-cli with cargo: cargo install --locked tree-sitter-cli
 
--- return { -- Highlight, edit, and navigate code
---   'nvim-treesitter/nvim-treesitter',
---   branch = 'master',
---   build = ':TSUpdate',
---   main = 'nvim-treesitter.configs', -- Sets main module to use for opts
---   -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
---   opts = {
---     ensure_installed = {
---       'bash',
---       'c',
---       'diff',
---       'html',
---       'lua',
---       'luadoc',
---       'markdown',
---       'markdown_inline',
---       'query',
---       'vim',
---       'vimdoc',
---       'python',
---       'go', -- Added Python and Go
---     },
---     -- Autoinstall languages that are not installed
---     auto_install = true,
---     highlight = {
---       enable = true,
---       -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
---       --  If you are experiencing weird indenting issues, add the language to
---       --  the list of additional_vim_regex_highlighting and disabled languages for indent.
---       additional_vim_regex_highlighting = { 'ruby' },
---     },
---     indent = { enable = true, disable = { 'ruby' } },
---
---     -- Incremental selection based on treesitter nodes
---     incremental_selection = {
---       enable = true,
---       keymaps = {
---         init_selection = '<CR>', -- Start selection in normal mode
---         node_incremental = '<CR>', -- Increment to the upper named parent
---         scope_incremental = '<TAB>', -- Increment to the upper scope
---         node_decremental = '<BS>', -- Decrement to the previous node
---       },
---     },
---   },
---   -- There are additional nvim-treesitter modules that you can use to interact
---   -- with nvim-treesitter. You should go explore a few and see what interests you:
---   --
---   --    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
---   --    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
---   --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
--- }
+-- The former master-branch config (ensure_installed / highlight / indent / incremental_selection
+-- modules) has been removed: it cannot run on the main branch. Incremental selection is built into
+-- Neovim 0.12: `an` / `in` (parent / child node) and `]n` / `[n` (siblings) in visual mode.
