@@ -39,6 +39,8 @@ Full keymap reference: `doc/keymaps.md` (or `<leader>sk` to search keymaps live)
 | `H` / `L` | normal | Start / end of line |
 | `J` / `K` | visual | Move selected lines down / up |
 | `s` / `S` | normal | Flash jump / Flash treesitter selection |
+| `<CR>` / `<BS>` | normal, visual | Select node under cursor, expand to parent node / shrink back |
+| `vif` / `vaf` | visual, operator | Function body / whole function (treesitter); `ic`/`ac` class, `iF`/`aF` function call |
 | `gl` | normal | Line diagnostics in a float |
 | `<M-j>` / `<M-k>` | normal | Next / previous quickfix (`<leader>q` diagnostics, `<C-q>` in telescope fill the list) |
 | `]d` / `[d` | normal | Next / previous diagnostic (built-in; `]D` / `[D` last / first) |

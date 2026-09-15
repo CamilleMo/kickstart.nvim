@@ -314,7 +314,19 @@ Numbers are approximate lines that can go.
 
 ## 6. Improvements worth doing
 
-- [ ] **6.1 Bring back treesitter textobjects** (`af`/`if`/`ac`/`ic`, `]f`/`[f`) — they are
+- [x] **6.1 Treesitter textobjects + node selection** — ✅ done 2026-09-15, differently from the
+  sketch below: `nvim-treesitter-textobjects` (`main`) is installed only for its `textobjects.scm`
+  queries; the objects are defined through `mini.ai`'s `gen_spec.treesitter` in `mini.lua`:
+  `if`/`af` function, `ic`/`ac` class, and mini's builtin function-call object moved from `f` to
+  `F`. Node-wise incremental selection is a new `lua/custom/treesitter_select.lua` (public API
+  only, stack of ranges): `<CR>` selects the node under the cursor / expands to the parent,
+  `<BS>` shrinks; `<CR>` falls back to the builtin in quickfix/help/oil/cmdwin. Reason for not
+  using the 0.12 builtin `an`/`in`: mini.ai maps `an`/`in` ("around/inside next") and shadows
+  them. Verified headlessly on Python: 7 expansions from an identifier up to the function body,
+  3 shrinks back, `vif`/`vaf`/`vic`/`vac`/`viF`/`vaF` all correct, `vif` then `<CR>` reaches the
+  whole `def` and `<BS>` returns to the body, `ci(` unchanged, `<CR>` in a quickfix window still
+  jumps. *Original sketch kept below.*
+  **Original:** Bring back treesitter textobjects (`af`/`if`/`ac`/`ic`, `]f`/`[f`) — they are
   documented in `doc/keymaps.md` and silently absent. The plugin has a `main` branch for the new
   nvim-treesitter:
   ```lua

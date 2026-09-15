@@ -232,21 +232,19 @@ Examples:
 ---
 
 ## Tree-sitter Textobjects
+*Queries from nvim-treesitter-textobjects (main branch), textobjects defined with mini.ai (`mini.lua`), node selection in `lua/custom/treesitter_select.lua`.*
 
-### Select Textobjects (Visual/Operator-pending modes)
-| Keymap | Textobject | Description |
-|--------|-----------|-------------|
-| `af` | `@function.outer` | Around function |
-| `if` | `@function.inner` | Inside function |
-| `ac` | `@class.outer` | Around class |
-| `ic` | `@class.inner` | Inside class |
+| Mode | Keymap | Action |
+|------|--------|--------|
+| `x`, `o` | `if` / `af` | Function body / whole function (signature and decorators included) |
+| `x`, `o` | `ic` / `ac` | Class body / whole class |
+| `x`, `o` | `iF` / `aF` | Function *call* arguments / whole call (mini.ai builtin, moved from `f`) |
+| `n` | `<CR>` | Select the smallest treesitter node under the cursor |
+| `x` | `<CR>` | Expand the selection to the parent node (works after `vif`, `vi(`... too) |
+| `x` | `<BS>` | Shrink back to the previous selection |
 
-*Note: Many other textobjects are commented out in the config but can be enabled*
-
-Examples:
-- `vaf` - Visually select around function
-- `dif` - Delete inside function
-- `yac` - Yank around class
+In quickfix, help, oil and other special windows `<CR>` keeps its normal meaning.
+Built-in alternatives (Neovim 0.12): `an` / `in` are taken by mini.ai here; `]n` / `[n` select the next / previous sibling node.
 
 ---
 

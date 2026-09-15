@@ -9,7 +9,20 @@ return { -- Collection of various small independent plugins/modules
     --  - va)  - [V]isually select [A]round [)]paren
     --  - yinq - [Y]ank [I]nside [N]ext [Q]uote
     --  - ci'  - [C]hange [I]nside [']quote
-    require('mini.ai').setup { n_lines = 500 }
+    --  - ci<space>, ci_ ... - any non-letter works as a delimiter
+    -- Treesitter textobjects (queries from nvim-treesitter-textobjects, see tree-sitter-textobjects.lua):
+    --  - vif / vaf - function body / whole function (signature and decorators included)
+    --  - vic / vac - class body / whole class
+    --  - viF / vaF - function *call* arguments / whole call (mini.ai's builtin `f`, moved to `F`)
+    local ai = require 'mini.ai'
+    ai.setup {
+      n_lines = 500,
+      custom_textobjects = {
+        f = ai.gen_spec.treesitter { a = '@function.outer', i = '@function.inner' },
+        c = ai.gen_spec.treesitter { a = '@class.outer', i = '@class.inner' },
+        F = ai.gen_spec.function_call(),
+      },
+    }
 
     -- Add/delete/replace surroundings (brackets, quotes, etc.)
     --
