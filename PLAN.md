@@ -145,20 +145,48 @@ are commented-out alternatives or kickstart tutorial prose.
   Move it into a `FileType markdown` autocmd (or obsidian's own `ui` options) and delete the
   top-level line.
 
-- [ ] **2.5 Formatters configured but not installed** — conform silently skips them
+- [x] **2.5 Formatters configured but not installed** — ✅ done 2026-09-15, reframed: the binaries
+  are *meant* to come from the project environment (`uv run nvim .` puts the venv bin on `$PATH`;
+  conform resolves prettier/prettierd from the project's `node_modules/.bin` on its own), so
+  "missing" on this machine is expected and nothing is installed globally by the config.
+  Changes in `conform.lua`: `isort` → `ruff_organize_imports` (`ruff check --fix --select=I001`,
+  isort-compatible, honours the project's `[tool.ruff.lint.isort]`; verified it sorts); a
+  `check_formatters()` hook runs before every format-on-save and `<leader>f` and raises an
+  **ERROR** notification, once per session, naming each configured formatter that is not found
+  (conform itself never reports a missing entry of a `formatters_by_ft` list; it only reported
+  when *all* were missing, that duplicate warning is now off); `notify_on_error = true` for
+  formatters that ran and failed. `stop_after_first` lists (prettierd/prettier) only complain when
+  none of the alternatives is available. Verified: Python saves clean with no toast, Go raises one
+  error for goimports and none on the second save, TypeScript without prettier raises one error,
+  unconfigured filetypes (markdown, json) stay silent. `goimports` install is left to the user.
+  *Original finding kept below.*
+  **Original:** conform silently skips them
   (`notify_on_error = false`): `isort`, `prettierd`, `prettier`, `goimports` are all missing from
   `$PATH`. Consequences: Python only gets `ruff_format` (fine, but then drop `isort` and enable
   ruff's `I` rules or use `ruff_organize_imports`); TypeScript **format-on-save does nothing**;
   Go only gets `gofmt`. Decide per language, install what you keep, and run `:ConformInfo` in a
   buffer of each type to confirm.
 
-- [ ] **2.6 `kuala.lua` `keys` for `<leader>Ra` / `<leader>Rb` are dead triggers.** With
+- [x] **2.6 `kuala.lua` dead `keys` triggers** — ✅ fixed 2026-09-15, option "let kulala own its
+  mappings": `global_keymaps = true` with prefix `<leader>R`, the `keys` table and the manual
+  `FileType http` autocmd in `keymaps.lua` are gone, `<leader>R` which-key group added,
+  `doc/cheatsheet.md` and `doc/keymaps.md` updated with the real list. Verified: after the first
+  `.http` buffer, 5 global keys (`Rs` send, `Ra` all, `Rr` replay, `Rb` scratchpad, `Ro` open) and
+  15 buffer-local ones in `.http` buffers; before that, none (the plugin stays lazy on `ft`).
+  Not done here: renaming the file to `kulala.lua` (§5). *Original finding kept below.*
+  **Original:** `keys` for `<leader>Ra` / `<leader>Rb` are dead triggers. With
   `global_keymaps = false` kulala defines no mappings, so these `keys` entries only lazy-load the
   plugin and then do nothing. Only `<leader>Rs` works, via the manual `FileType http` autocmd in
   `keymaps.lua:134`. Pick one mechanism: either `global_keymaps = true` + `global_keymaps_prefix`
   (and delete the autocmd), or keep the autocmd and delete the `keys` table.
 
-- [ ] **2.7 `<leader>q` vs `<M-j>`/`<M-k>`**: `<leader>q` fills the **location** list
+- [x] **2.7 `<leader>q` vs `<M-j>`/`<M-k>`** — ✅ fixed 2026-09-15, option one: `<leader>q` now
+  calls `vim.diagnostic.setqflist` (diagnostics of all open buffers into the global quickfix list),
+  so `<M-j>` / `<M-k>` walk diagnostics, telescope results and grep alike. `gl` kept (user habit);
+  the built-ins `]d` / `[d` / `]D` / `[D` are documented in the cheatsheet. Verified: a buffer with
+  4 diagnostics → `<leader>q` → 4 quickfix entries, empty location list, `<M-j>` jumps to entry 2.
+  *Original finding kept below.*
+  **Original:** `<leader>q` fills the **location** list
   (`vim.diagnostic.setloclist`) but the navigation keys run `:cnext`/`:cprevious` on the
   **quickfix** list, so they don't navigate diagnostics. Use `vim.diagnostic.setqflist`, or rely on
   the built-in `]d` / `[d` / `<C-w>d` (0.10+) and drop `<leader>q` and the custom `gl`.
@@ -262,7 +290,7 @@ Numbers are approximate lines that can go.
   `basedpyright.lua`), keep only the keys you actually change, and delete the copy-pasted
   `.luarc.json` comments (`gopls`, `rufflsp`, `rust_analyser` all carry lua_ls's comment;
   `rust_analyser` also carries ruff's python root markers). `rufflsp` → `ruff` for the same reason.
-- [ ] **Plugin file names**: `kuala.lua` → `kulala.lua`; pick the plugin's own name as the
+- [ ] **Plugin file names**: `kuala.lua` → `kulala.lua` ✅ renamed 2026-09-15; pick the plugin's own name as the
   convention (`todo-comments.lua`, `gitsigns.lua`).
 - [ ] **which-key groups** (`which-key.lua:46-59`): `<leader>a` "[A]I [A]ssistant" is stale
   (avante gone), `<leader>j` "[J]ump" has no mappings (hop is commented out). Missing:

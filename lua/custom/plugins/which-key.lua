@@ -51,6 +51,7 @@ return { -- Useful plugin to show you pending keybinds.
       -- { '<leader>d', group = '[D]ocument' },
       { '<leader>g', group = '[G]it and Neogit' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+      { '<leader>R', group = '[R]est client (kulala)' },
       { '<leader>j', group = '[J]ump' },
       -- { '<leader>r', group = '[R]ename' },
       { '<leader>s', group = '[S]earch' },

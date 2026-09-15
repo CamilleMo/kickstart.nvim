@@ -6,7 +6,10 @@
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 -- Diagnostic keymaps
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+-- setqflist (not setloclist): diagnostics of all open buffers go to the global quickfix list,
+-- the same one telescope <C-q> and :grep fill, so <M-j> / <M-k> (:cnext / :cprevious) walk it.
+-- Built-ins since 0.10: ]d / [d next / previous diagnostic, ]D / [D last / first, <C-w>d float.
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setqflist, { desc = 'Open diagnostic [Q]uickfix list' })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -128,15 +131,6 @@ vim.keymap.set('n', '<leader>btl', ':tabs<CR>', { noremap = true, silent = true,
 -- H and L for line navigation
 vim.keymap.set('n', 'H', '^', { noremap = true, silent = true, desc = 'Go to beginning of line' })
 vim.keymap.set('n', 'L', '$', { noremap = true, silent = true, desc = 'Go to end of line' })
-
--- kulula - only for *.http files
--- https://neovim.getkulala.net/docs/getting-started/default-keymaps
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'http',
-  callback = function()
-    vim.keymap.set('n', '<leader>Rs', ':lua require("kulala").run()<CR>', { buffer = true, noremap = true, silent = true, desc = 'kulula' })
-  end,
-})
 
 -- diff the current file with another branch
 -- usage: :Diff [branch] - without argument, diffs against the repo's default branch

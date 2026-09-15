@@ -40,7 +40,8 @@ Full keymap reference: `doc/keymaps.md` (or `<leader>sk` to search keymaps live)
 | `J` / `K` | visual | Move selected lines down / up |
 | `s` / `S` | normal | Flash jump / Flash treesitter selection |
 | `gl` | normal | Line diagnostics in a float |
-| `<M-j>` / `<M-k>` | normal | Next / previous quickfix (`<C-q>` in telescope fills the list) |
+| `<M-j>` / `<M-k>` | normal | Next / previous quickfix (`<leader>q` diagnostics, `<C-q>` in telescope fill the list) |
+| `]d` / `[d` | normal | Next / previous diagnostic (built-in; `]D` / `[D` last / first) |
 | `<C-t>` | normal | Toggle snacks terminal (same key exits terminal mode) |
 | `-` | normal | Oil: open parent directory |
 
@@ -77,7 +78,7 @@ Full keymap reference: `doc/keymaps.md` (or `<leader>sk` to search keymaps live)
 | `<leader>th` | Toggle inlay hints |
 | `<leader>tL` | Toggle relative line numbers |
 | `<leader>xl` / `<leader>xL` | Execute lua line/selection / whole file |
-| `<leader>Rs` | Run HTTP request (kulala, `*.http` files) |
+| `<leader>R…` | kulala HTTP client: `s`end request, `a`ll, `b` scratchpad… (after the first `.http` file) |
 | `<leader>Q` | Force quit all (`:qa!`) |
 | `:find <file>` | Recursive `path` is set: finds any file in the project |
 

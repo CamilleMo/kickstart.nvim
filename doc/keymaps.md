@@ -283,11 +283,34 @@ Examples:
 ---
 
 ## Kulala (HTTP Client) Keymaps
-*Only available in `.http` files*
+*Defined by kulala itself (`global_keymaps = true`). Reference: https://neovim.getkulala.net/docs/getting-started/default-keymaps*
 
-| Mode | Keymap | Action | Description |
-|------|--------|--------|-------------|
-| `n` | `<leader>Rs` | Run HTTP request | Execute HTTP request (Kulala) |
+Global (exist once the first `.http` file has been opened):
+
+| Mode | Keymap | Action |
+|------|--------|--------|
+| `n` | `<leader>Rs` | Send request |
+| `n` | `<leader>Ra` | Send all requests |
+| `n` | `<leader>Rr` | Replay the last request |
+| `n` | `<leader>Rb` | Open scratchpad |
+| `n` | `<leader>Ro` | Open kulala |
+
+Buffer-local, only in `.http` / `.rest` buffers:
+
+| Mode | Keymap | Action |
+|------|--------|--------|
+| `n` | `<leader>Ri` | Inspect current request |
+| `n` | `<leader>Rn` / `<leader>Rp` | Jump to next / previous request |
+| `n` | `<leader>Rf` | Find request |
+| `n` | `<leader>Re` | Select environment |
+| `n` | `<leader>Rt` | Toggle headers/body |
+| `n` | `<leader>Rc` / `<leader>RC` | Copy as cURL / paste from curl |
+| `n` | `<leader>Rj` | Open cookies jar |
+| `n` | `<leader>Ru` | Manage auth config |
+| `n` | `<leader>Rg` | Download GraphQL schema |
+| `n` | `<leader>RS` | Show stats |
+| `n` | `<leader>Rx` / `<leader>RX` | Clear globals / clear cached files |
+| `n` | `<leader>Rq` | Close window |
 
 ---
 
