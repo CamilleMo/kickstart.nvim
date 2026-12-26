@@ -13,6 +13,7 @@ vim.api.nvim_set_hl(0, 'MiniTablineModifiedHidden', { bold = true, fg = colors.p
 vim.api.nvim_set_hl(0, 'MiniTablineFill', { bg = colors.mantle })
 vim.api.nvim_set_hl(0, 'MiniTablineTabpagesection', { bold = true, fg = colors.base, bg = colors.green })
 
+vim.opt.messagesopt:append { 'timeout:4000', 'maxheight:50' }
 require('vim._core.ui2').enable {
   enable = true, -- Whether to enable or disable the UI.
   msg = { -- Options related to the message module.
@@ -21,15 +22,11 @@ require('vim._core.ui2').enable {
     ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
     ---or table mapping |ui-messages| kinds and triggers to a target.
     targets = 'cmd',
-    cmd = { -- Options related to messages in the cmdline window.
-      height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
-    },
     dialog = { -- Options related to dialog window.
       height = 0.5, -- Maximum height.
     },
     msg = { -- Options related to msg window.
       height = 0.5, -- Maximum height.
-      timeout = 4000, -- Time a message is visible in the message window.
     },
     pager = { -- Options related to message window.
       height = 1, -- Maximum height.
