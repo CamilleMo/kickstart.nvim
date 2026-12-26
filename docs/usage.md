@@ -1,6 +1,7 @@
 # Vim/Neovim Usage Guide
 
-A comprehensive guide to Vim motions, commands, and concepts. This is a companion to `keymaps.md` which documents custom keybindings.
+This guide covers everyday editing in this Neovim 0.13 configuration. See the
+[keymap reference](keymaps.md) for plugin shortcuts or open `:Cheatsheet`.
 
 ---
 
@@ -40,7 +41,7 @@ Vim operates in different modes:
 | `ge` | Move to end of previous word |
 | `gE` | Move to end of previous WORD |
 
-> **Note**: A "word" consists of letters, digits, and underscores. A "WORD" is any sequence of non-blank characters.
+> A word is a run of keyword characters (see `:set iskeyword?`) or a run of other non-blank characters. A WORD is any sequence of non-blank characters.
 
 ### Line Movement
 | Key | Action |
@@ -49,8 +50,8 @@ Vim operates in different modes:
 | `^` | Move to first non-blank character of line |
 | `$` | Move to end of line |
 | `g_` | Move to last non-blank character of line |
-| `H` | Move to beginning of line (custom, remapped from `^`) |
-| `L` | Move to end of line (custom, remapped from `$`) |
+| `H` | First non-blank character (Normal mode mapping to `^`) |
+| `L` | End of line (Normal mode mapping to `$`) |
 
 ### Vertical Movement
 | Key | Action |
@@ -78,7 +79,7 @@ Vim operates in different modes:
 | `zt` | Move cursor line to top of screen |
 | `zb` | Move cursor line to bottom of screen |
 
-> **Note**: Your config has `scrolloff=100`, which keeps the cursor centered.
+> `scrolloff=10` keeps up to ten lines of context above and below the cursor. Use `zz` to center it explicitly.
 
 ---
 
@@ -172,6 +173,11 @@ Text objects define regions of text. Use with operators: `{operator}{a|i}{object
 | `if` | Inside function |
 | `ac` | Around class |
 | `ic` | Inside class |
+| `aF` / `iF` | Whole function call / arguments (mini.ai) |
+
+In a parsed source buffer, press Enter to select a syntax node. Press Enter
+again to expand or Backspace in Visual mode to shrink. Buffer-local mappings
+can override Enter, notably in Obsidian notes and HTTP requests.
 
 ---
 
@@ -181,13 +187,13 @@ Text objects define regions of text. Use with operators: `{operator}{a|i}{object
 | Key | Action |
 |-----|--------|
 | `i` | Insert before cursor |
-| `I` | Insert at beginning of line |
+| `I` | Insert before the first non-blank character |
 | `a` | Append after cursor |
 | `A` | Append at end of line |
 | `o` | Open new line below |
 | `O` | Open new line above |
-| `s` | Substitute character (delete and insert) |
-| `S` | Substitute line (delete line and insert) |
+| `cl` | Change one character (`s` is Flash jump here) |
+| `cc` | Change the line (`S` is Flash Tree-sitter selection here) |
 | `C` | Change to end of line |
 
 ### Insert Mode Commands
@@ -255,7 +261,8 @@ Text objects define regions of text. Use with operators: `{operator}{a|i}{object
 | `:s/old/new/g` | Replace all occurrences in line |
 | `:%s/old/new/g` | Replace all in file |
 | `:%s/old/new/gc` | Replace all with confirmation |
-| `:'<,'>s/old/new/g` | Replace in visual selection |
+| `:'<,'>s/old/new/g` | Replace on all selected lines, including text outside the selected columns |
+| `:'<,'>s/\%Vold/new/g` | Restrict match starts to the last Visual selection |
 
 ### Search Flags
 | Flag | Description |
@@ -356,11 +363,25 @@ Registers are like clipboards. Access with `"{register}`.
 | `{count}@{a-z}` | Play macro {count} times |
 
 ### Example Workflow
-1. `qa` - Start recording to register `a`
+1. `qz` - Start recording to register `z`
 2. Perform your edits
 3. `q` - Stop recording
-4. `@a` - Play the macro
-5. `10@a` - Play 10 more times
+4. `@z` - Play the macro
+5. `10@z` - Play 10 more times
+
+This avoids overwriting the configured `@a` action template. The config also
+sets registers `q` and `d` on startup and `c` when opening JavaScript or TypeScript.
+
+### Multicursors in 0.13
+
+`Q` adds a cursor instead of replaying a macro. Use `]C` and `[C` to move
+between cursors and `gQ` to restore the previous set. This config maps
+`Ctrl-L` to the right split, so the default clear shortcut is unavailable.
+To clear cursors in the current buffer, run the command from `:help mcursor-clear`:
+
+```vim
+:lua vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+```
 
 ---
 
@@ -392,7 +413,7 @@ Registers are like clipboards. Access with `"{register}`.
 | `:w {file}` | Write to file |
 | `:q` | Quit |
 | `:q!` | Quit without saving |
-| `:wq` or `:x` | Write and quit |
+| `:wq` / `:x` | Write and quit / write only if modified, then quit |
 | `:e!` | Reload file (discard changes) |
 | `:saveas {file}` | Save as new file |
 
@@ -419,7 +440,7 @@ Registers are like clipboards. Access with `"{register}`.
 | `<C-w>o` | Close other windows |
 | `<C-w>=` | Equal window sizes |
 | `<C-w>_` | Maximize height |
-| `<C-w>|` | Maximize width |
+| `<C-w>` then the vertical bar (&#124;) | Maximize width |
 | `<C-w>h/j/k/l` | Navigate windows (also `<C-h/j/k/l>` custom) |
 
 ---
@@ -494,8 +515,8 @@ Most commands accept a count prefix:
 | `5j` | Move down 5 lines |
 | `3dw` | Delete 3 words |
 | `2yy` | Yank 2 lines |
-| `10@a` | Run macro `a` 10 times |
-| `5.` | Repeat last change 5 times |
+| `10@z` | Run macro `z` 10 times |
+| `5.` | Repeat the last change with a count of 5, replacing its original count |
 
 ---
 
@@ -540,5 +561,4 @@ Most commands accept a count prefix:
 
 ---
 
-*Companion to: keymaps.md*
-*Configuration: kickstart.nvim*
+See also: [custom keymaps](keymaps.md) and [configuration setup](../README.md).

@@ -239,7 +239,7 @@ vim.cmd.colorscheme 'catppuccin'
 -- Custom keymaps maintained separately
 require 'custom.keymaps' -- Importing the custom keymaps
 require 'custom.macros'
-require 'custom.cheatsheet' -- :Cheatsheet floating window (content in doc/cheatsheet.md)
+require 'custom.cheatsheet' -- :Cheatsheet floating window (content in docs/cheatsheet.md)
 require 'custom.treesitter_select' -- <CR> / <BS>: expand / shrink the selection by treesitter node
 -- require 'custom.deno_and_typescript'
 -- this can create issues with q: and q/

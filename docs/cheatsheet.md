@@ -1,18 +1,18 @@
 # Custom Commands Cheatsheet
 
 Quick reference for the custom additions of this config.
-Full keymap reference: `doc/keymaps.md` (or `<leader>sk` to search keymaps live).
-Press `<leader>` and wait: which-key lists the groups (`b`uffers, `g`it, `h`unks, `s`earch, `t`oggle, `R`est, `x` execute).
+Full keymap reference: `docs/keymaps.md` (or `<leader>sk` to search keymaps live).
+Press `<leader>` (Space) and wait for which-key. Some mappings appear only after a plugin loads or attaches to a buffer.
 
 ## User Commands
 
 | Command | Description |
 | ------------------------- | ----------------------------------------------------------------- |
 | `:Diff [branch]` | Diff current file against a branch (completes git branches) |
-| `:Diff` | No argument: auto-detects the default branch (origin/HEAD) |
+| `:Diff` | Tries origin/HEAD, then local main or master, falling back to main |
 | `:DiffMain` | Alias of `:Diff` with the default branch |
-| `:Cheatsheet` | This window (content lives in `doc/cheatsheet.md`) |
-| `:RenderMarkdown toggle` | Markdown rendering is on by default; toggle it off/on for a buffer |
+| `:Cheatsheet` | This window (content lives in `docs/cheatsheet.md`) |
+| `:RenderMarkdown buf_toggle` | Toggle rendering in this buffer only; `:RenderMarkdown toggle` changes it globally |
 | `:checkhealth vim.lsp` | The new `:LspInfo` — attached clients, root dirs, logs |
 | `:ConformInfo` | Formatters for this buffer and whether they are found |
 | `:Lazy` | Plugin manager (`:Lazy update`, `:Lazy clean`) |
@@ -45,12 +45,12 @@ Press `<leader>` and wait: which-key lists the groups (`b`uffers, `g`it, `h`unks
 | ------------- | ------ | ------------------------------------------------ |
 | `jk` | insert | Escape |
 | `<Esc>` | normal | Clear search highlight |
-| `H` / `L` | normal | Start / end of line |
+| `H` / `L` | normal | First non-blank character / end of line |
 | `J` / `K` | visual | Move selected lines down / up |
 | `<C-h/j/k/l>` | normal | Move to the window left / below / above / right |
 | arrows | normal | Disabled on purpose (use `hjkl`) |
 | `s` / `S` | normal | Flash jump / Flash treesitter selection (`/` search also shows flash labels; `<C-s>` in cmdline toggles) |
-| `<CR>` / `<BS>` | normal, visual | Select node under cursor, expand to parent node / shrink back |
+| `<CR>` / `<BS>` | normal, visual | Enter selects a node or expands it; Backspace shrinks in Visual mode only |
 | `]n` / `[n` | visual | Select next / previous sibling node (built-in) |
 | `gcc` / `gc` | normal, visual | Toggle comment line / selection (built-in) |
 | `-` | normal | Oil: open parent directory (edit the listing, `:w` to apply) |
@@ -71,7 +71,9 @@ Press `<leader>` and wait: which-key lists the groups (`b`uffers, `g`it, `h`unks
 | `g[` / `g]` | Jump to the start / end of the surrounding object |
 | `sa` / `sd` / `sr` | Surround add / delete / replace (`saiw)` wrap word in parens, `sd"`, `sr)'`) |
 
-## Diagnostics & LSP (buffer-local, when a server is attached)
+## Diagnostics & LSP
+
+Diagnostics and quickfix shortcuts are global. The custom LSP navigation keys are buffer-local after a server attaches.
 
 | Key | Description |
 | ------------- | ------------------------------------------------ |
@@ -79,13 +81,13 @@ Press `<leader>` and wait: which-key lists the groups (`b`uffers, `g`it, `h`unks
 | `]d` / `[d` | Next / previous diagnostic (built-in; `]D` / `[D` last / first) |
 | `<leader>q` | All diagnostics into the quickfix list |
 | `<M-j>` / `<M-k>` | Next / previous quickfix entry (`<leader>q`, `<C-q>` in telescope, `:grep` fill the list) |
-| `grn` / `gra` | Rename symbol / code action (also in visual) |
-| `grd` / `grD` / `grt` | Go to definition / declaration / type definition (telescope) |
+| `grn` / `gra` | Rename symbol / code action (`gra` also works in Visual mode) |
+| `grd` / `grD` / `grt` | Definition (Telescope) / declaration (LSP) / type definition (Telescope) |
 | `grr` / `gri` | References / implementations (telescope) |
 | `gO` / `gW` | Document symbols / workspace symbols (telescope) |
 | `K` | Hover documentation (built-in) |
 | `<leader>th` | Toggle inlay hints |
-| `<leader>f` | Format buffer (conform; also runs on save, see `:ConformInfo`) |
+| `<leader>f` | Format buffer or selection (Conform; automatic saves skip formatting for C/C++, see `:ConformInfo`) |
 
 ## Completion (blink.cmp, insert mode)
 
@@ -129,18 +131,18 @@ Press `<leader>` and wait: which-key lists the groups (`b`uffers, `g`it, `h`unks
 | Key | Description |
 | ------------- | ------------------------------------- |
 | `<leader>gs` | Neogit status |
-| `<leader>gc` / `gp` / `gP` | Neogit commit / pull / push |
+| `<leader>gc` / `<leader>gp` / `<leader>gP` | Neogit commit / pull / push |
 | `<leader>gb` | Git branches (telescope) |
 | `<leader>gB` | Blame current line (same as `<leader>hb`) |
 | `<leader>gy` | Lazygit |
 | `<leader>gl` / `<leader>gL` | Lazygit file history / cwd log |
 | `]c` / `[c` | Next / previous hunk |
-| `<leader>hs` / `hr` | Stage / reset hunk (also in visual; `hs` again un-stages) |
-| `<leader>hS` / `hR` | Stage / reset the whole buffer |
+| `<leader>hs` / `<leader>hr` | Stage or unstage / reset hunk (also in Visual mode); `<leader>hu` also calls stage_hunk |
+| `<leader>hS` / `<leader>hR` | Stage / reset the whole buffer |
 | `<leader>hp` | Preview the hunk in a float |
-| `<leader>hd` / `hD` | Diff the buffer against the index / last commit |
+| `<leader>hd` / `<leader>hD` | Diff the buffer against the index / last commit |
 | `<leader>hm` | `:Diff` against the default branch |
-| `<leader>tb` / `<leader>tD` | Toggle current-line blame / show deleted lines inline |
+| `<leader>tb` / `<leader>tD` | Toggle current-line blame / preview hunk inline |
 
 ## Terminal (snacks)
 
@@ -168,7 +170,7 @@ Press `<leader>` and wait: which-key lists the groups (`b`uffers, `g`it, `h`unks
 | Key | Description |
 | ------------- | ------------------------------------------------ |
 | `<leader>tL` | Toggle relative line numbers |
-| `<leader>xl` / `<leader>xL` | Execute lua line/selection / whole file |
+| `<leader>xl` / `<leader>xL` | Execute Lua line/selection / source the saved file |
 | `<leader>R…` | kulala HTTP client: `s`end request, `a`ll, `r`eplay, `b` scratchpad… (after the first `.http` file) |
 | `<leader>Q` | Force quit all (`:qa!`) |
 | `:=expr` / `dd(x)` | Pretty-print a Lua value (snacks inspect), `bt()` backtrace |

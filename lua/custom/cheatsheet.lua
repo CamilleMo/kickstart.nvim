@@ -1,10 +1,10 @@
 -- Floating cheatsheet for the custom commands of this config (:Diff, <F2>/<F3>, macros...)
--- The content lives in doc/cheatsheet.md so it can be edited as plain markdown.
+-- The content lives in docs/cheatsheet.md so it can be edited as plain markdown.
 -- Open with :Cheatsheet, close with q or <Esc>.
 
 local M = {}
 
-M.path = vim.fn.stdpath 'config' .. '/doc/cheatsheet.md'
+M.path = vim.fn.stdpath 'config' .. '/docs/cheatsheet.md'
 
 function M.open()
   if vim.fn.filereadable(M.path) == 0 then

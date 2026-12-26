@@ -4,6 +4,11 @@
 - **Leader Key**: `<Space>`
 - **Local Leader Key**: `<Space>`
 
+Modes: `n` Normal, `i` Insert, `x` Visual, `v` Visual/Select, `o` operator-pending,
+`c` command line, `t` terminal input. Use `<leader>sk` for live mappings or
+`:verbose nmap <key>` to identify a Normal-mode mapping in the current buffer.
+`:Cheatsheet` opens the [short reference](cheatsheet.md); `q` closes it.
+
 ---
 
 ## General Keymaps
@@ -13,6 +18,7 @@
 |------|--------|--------|-------------|
 | `n` | `<Esc>` | `:nohlsearch` | Clear search highlights |
 | `i` | `jk` | `<Esc>` | Exit insert mode |
+| `n` | `H` / `L` | `^` / `$` | First non-blank character / end of line |
 | `n` | `<leader>q` | Open diagnostic quickfix list | Open diagnostic [Q]uickfix list |
 
 ### Arrow Keys (Disabled for Training)
@@ -70,6 +76,7 @@
 | `n` | `<leader>gp` | `:Neogit pull` | Neogit pull |
 | `n` | `<leader>gP` | `:Neogit push` | Neogit push |
 | `n` | `<leader>gb` | Telescope git_branches | See git branches |
+| `n` | `<leader>hm` | `:Diff` | Compare this file with the default branch (`:DiffMain`); use `:Diff branch` for another branch |
 | `n` | `<leader>gB` | Git blame line (Snacks) | Git blame line |
 | `n` | `<leader>gl` | Lazygit file history (Snacks) | Lazygit current file history |
 | `n` | `<leader>gy` | Lazygit (Snacks) | Open Lazygit |
@@ -84,11 +91,12 @@
 | Mode | Keymap | Action | Description |
 |------|--------|--------|-------------|
 | `n` | `<leader>Q` | `:qa!` | Force quit all |
-| `n` | `<leader>X` | Source current file | Execute the entire lua file |
-| `v` | `<leader>x` | Execute lua selection | Execute selected lua lines |
-| `n` | `<leader>x` | Execute current lua line | Execute lua line |
-| `n` | `<F2>` | `o<esc>k` | Insert line below without entering insert mode |
-| `n` | `<F3>` | `O<esc>j` | Insert line above without entering insert mode |
+| `n` | `<leader>xL` | `:source %` | Execute the saved file |
+| `v` | `<leader>xl` | Run Lua | Execute selected lines |
+| `n` | `<leader>xl` | `:.lua` | Execute the current Lua line |
+| `v` | `<leader>xp` | Snacks terminal | Send selected text to the terminal |
+| `n` | `<F2>` | Append blank line | Insert below without entering Insert mode |
+| `n` | `<F3>` | Append blank line | Insert above without entering Insert mode |
 
 ### Terminal
 | Mode | Keymap | Action | Description |
@@ -96,8 +104,8 @@
 | `t` | `<C-t>` | `<C-\><C-n>` | Exit terminal mode |
 | `n` | `<C-t>` | Toggle terminal (Snacks) | Toggle terminal |
 | `t` | `<Esc><Esc>` (double tap) | Exit to normal mode | Snacks terminal - double escape to normal mode |
-| `t` | `q` | Hide terminal | Snacks terminal - hide |
-| `t` | `gf` | Open file under cursor | Snacks terminal - open file under cursor |
+| `n` | `q` | Hide terminal | In a Snacks terminal after leaving terminal input |
+| `n` | `gf` | Open file under cursor | In a Snacks terminal after leaving terminal input |
 
 ### Visual Mode Line Movement
 | Mode | Keymap | Action | Description |
@@ -183,7 +191,7 @@
 | `n` | `<leader>hs` | Stage hunk | Stage hunk |
 | `n` | `<leader>hr` | Reset hunk | Reset hunk |
 | `n` | `<leader>hS` | Stage buffer | Stage entire buffer |
-| `n` | `<leader>hu` | Undo stage hunk | Undo stage hunk |
+| `n` | `<leader>hu` | Stage or unstage hunk | Same action as `<leader>hs`, not an undo history |
 | `n` | `<leader>hR` | Reset buffer | Reset entire buffer |
 | `n` | `<leader>hp` | Preview hunk | Preview hunk |
 | `n` | `<leader>hb` | Blame line | Show git blame for line |
@@ -194,7 +202,7 @@
 | Mode | Keymap | Action | Description |
 |------|--------|--------|-------------|
 | `n` | `<leader>tb` | Toggle blame line | Toggle git blame line |
-| `n` | `<leader>tD` | Toggle deleted lines | Toggle git show deleted |
+| `n` | `<leader>tD` | Preview hunk inline | Show changes at the cursor |
 
 ---
 
@@ -244,7 +252,7 @@ Examples:
 | `x` | `<BS>` | Shrink back to the previous selection |
 
 In quickfix, help, oil and other special windows `<CR>` keeps its normal meaning.
-Built-in alternatives (Neovim 0.12): `an` / `in` are taken by mini.ai here; `]n` / `[n` select the next / previous sibling node.
+`an` / `in` are taken by mini.ai here; `]n` / `[n` select the next / previous sibling node in Visual mode.
 
 ---
 
@@ -283,11 +291,11 @@ Built-in alternatives (Neovim 0.12): `an` / `in` are taken by mini.ai here; `]n`
 ## Kulala (HTTP Client) Keymaps
 *Defined by kulala itself (`global_keymaps = true`). Reference: https://neovim.getkulala.net/docs/getting-started/default-keymaps*
 
-Global (exist once the first `.http` file has been opened):
+Global after the first `http` or `rest` buffer loads Kulala:
 
 | Mode | Keymap | Action |
 |------|--------|--------|
-| `n` | `<leader>Rs` | Send request |
+| `n`, `v` | `<leader>Rs` | Send request |
 | `n` | `<leader>Ra` | Send all requests |
 | `n` | `<leader>Rr` | Replay the last request |
 | `n` | `<leader>Rb` | Open scratchpad |
@@ -297,7 +305,9 @@ Buffer-local, only in `.http` / `.rest` buffers:
 
 | Mode | Keymap | Action |
 |------|--------|--------|
+| `n`, `v` | `<CR>` | Send request (overrides node selection) |
 | `n` | `<leader>Ri` | Inspect current request |
+| `n` | `<leader>RH` | Search responses |
 | `n` | `<leader>Rn` / `<leader>Rp` | Jump to next / previous request |
 | `n` | `<leader>Rf` | Find request |
 | `n` | `<leader>Re` | Select environment |
@@ -315,15 +325,17 @@ Buffer-local, only in `.http` / `.rest` buffers:
 ## Which-Key Groups
 *Prefix groups shown by which-key plugin*
 
-- `<leader>a` - [A]I [A]ssistant
+- `<leader>R` - Kulala REST client
 - `<leader>b` - [B]uffers and Ta[B]s
 - `<leader>bt` - [T]abs
 - `<leader>g` - [G]it and Neogit
 - `<leader>h` - Git [H]unk (normal and visual mode)
-- `<leader>j` - [J]ump
 - `<leader>s` - [S]earch
 - `<leader>t` - [T]oggle
 - `gr` - LSP operations
+
+The `a` and `j` group labels in `which-key.lua` do not by themselves install
+an assistant or a jump command. The `x` shortcuts above have no explicit group label.
 
 ---
 
@@ -332,20 +344,18 @@ Buffer-local, only in `.http` / `.rest` buffers:
 ### Tips
 1. Use `Ctrl+Q` in Telescope to populate the quickfix list
 2. Use `:cdo` to execute commands on all quickfix items
-3. Auto-format on save is enabled for most file types (except C/C++)
+3. Format on save skips C/C++ and requires a formatter or supported LSP fallback. Check `:ConformInfo`.
 4. Clipboard is synced with system clipboard (`clipboard=unnamedplus`)
 5. Mouse mode is enabled (`mouse=a`)
 
 ### Plugin-Provided Implicit Keymaps
 Some plugins provide keymaps automatically without explicit configuration:
-- **Avante** (AI assistant) - has its own default keymaps
 - **Autopairs** - automatically pairs brackets, quotes, etc.
-- **Obsidian.nvim** - provides Obsidian-specific commands (when in markdown files)
+- **Obsidian.nvim** - set `OBSIDIAN_HOME` before startup for vault mappings: `gf` follows a link, `<leader>ch` toggles a checkbox and `<CR>` performs the smart action.
 
 ### LSP Document Highlights
 When your cursor rests on a symbol, all references are automatically highlighted (if LSP supports it)
 
 ---
 
-*Generated: 2025-10-23*
-*Configuration: kickstart.nvim*
+Maintained manually. See the [editing guide](usage.md) for built-in commands.
